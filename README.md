@@ -40,6 +40,16 @@ sqlcmd -S localhost -U sa -d CreditScoreDev -b -f 65001 -i sql/02-development-se
 
 Set `ConnectionStrings__CreditScore` to your SQL connection string and `Security__MasterKey` to a stable 32-byte base64 secret. Use the same secret on every API instance sharing the database. The `cs_app` role grants the SQL app principal read/insert access and narrowly scoped configuration updates. Run migration scripts as a separate principal. Keep the fixture flag enabled to use the development identity and source stubs against a local database.
 
+### Connect to an existing database
+
+Set `ConnectionStrings__CreditScore` in the API process environment. For a developer workstation, the API also loads the Git-ignored `CreditScore.Api/appsettings.Development.json` when `ASPNETCORE_ENVIRONMENT=Development`. Its connection string belongs at `ConnectionStrings:CreditScore`. Prefer a restricted SQL principal instead of `sa`. Supply a stable `Security__MasterKey` for the SQL-backed API and configure OIDC unless you are running the development fixtures.
+
+Use the read-only query below from a machine that can reach SQL Server to retrieve the published scorecards. Supply authentication through your SQL client or `SQLCMDPASSWORD`. The query reads the live version for each organization. Keep its output within the environment where the scorecards are authorized for use.
+
+```bash
+sqlcmd -S '<sql-server>,1433' -d JamunaCreditScore -U '<sql-user>' -b -i sql/read-live-scorecards.sql
+```
+
 The schema uses the design's 22 names in `cs`. It uses tenant-code composite keys and versioned JSON projections for scorecard rows in place of the workbook's illustrative per-table columns and integer configuration IDs. Dapper reads the live snapshot and history. EF Core performs maker-checker writes and publishes the snapshot, projections, change state and audit entry in one transaction. Evaluation writes use a separate transaction and a unique tenant/request key. A duplicate transaction returns the committed result after checking the request fingerprint. Sensitive input facts are encrypted with AES-GCM and bound to the tenant, request and snapshot. Account lookups use a tenant-scoped HMAC. The master key also protects request fingerprints. Replay covers configuration changes within the current engine semantics. Preserve the engine build as part of operational retention if semantics change.
 
 ## API examples

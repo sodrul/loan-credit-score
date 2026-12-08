@@ -5,3 +5,6 @@
 *.user
 .env
 .env.*
+
+# Local API settings may contain database credentials.
+/CreditScore.Api/appsettings.Development.json
