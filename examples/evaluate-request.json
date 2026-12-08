@@ -1,0 +1,8 @@
+{
+  "organizationCode": "JBPLC",
+  "requestId": "00000000-0000-4000-8000-000000000003",
+  "accountNo": "0345512008",
+  "aggregate_emi_of_other_bank": "30000",
+  "aggregate_card_limit_of_other_bank": "500000",
+  "fields": { "segment": "EMPLOYEE" }
+}

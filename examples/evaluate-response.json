@@ -1,0 +1,130 @@
+{
+    "evaluationId": "00000000-0000-4000-8000-000000000003",
+    "organizationCode": "JBPLC",
+    "account": "••••2008",
+    "configVersion": 1,
+    "configHash": "E79FD392BC50A6C519A78160493F1097E94EEAE30AC571885020E010797004CD",
+    "evaluatedAt": "2026-12-08T10:09:26.4688363+00:00",
+    "status": "COMPLETED",
+    "decision": "AUTO_APPROVE",
+    "score": 72,
+    "grade": "B",
+    "eligibleAmount": 20000,
+    "currency": "BDT",
+    "limitDriver": "CATEGORY_CAP:REPAYMENT_HISTORY",
+    "reasonCodes": [
+        "CAP_LIMIT:REPAYMENT_CAPACITY",
+        "CAP_LIMIT:REPAYMENT_HISTORY"
+    ],
+    "missingFacts": [],
+    "gates": [
+        {
+            "code": "KYC",
+            "passed": true,
+            "action": "DECLINE",
+            "message": "KYC verification failed"
+        },
+        {
+            "code": "MIN_SALARY",
+            "passed": true,
+            "action": "DECLINE",
+            "message": "Monthly take-home salary is below Tk. 30,000"
+        },
+        {
+            "code": "ADVERSE_LIABILITY",
+            "passed": true,
+            "action": "REFER",
+            "message": "Material adverse liability requires review"
+        },
+        {
+            "code": "DBR_CEILING",
+            "passed": true,
+            "action": "DECLINE",
+            "message": "Debt burden ratio exceeds 50%"
+        }
+    ],
+    "categories": [
+        {
+            "code": "REPAYMENT_CAPACITY",
+            "points": 27,
+            "max": 45,
+            "action": "CAP_LIMIT",
+            "cap": 30000,
+            "parameters": [
+                {
+                    "code": "TAKE_HOME_SALARY",
+                    "band": "MID",
+                    "points": 15
+                },
+                {
+                    "code": "DBR",
+                    "band": "MID",
+                    "points": 12
+                }
+            ]
+        },
+        {
+            "code": "EMPLOYMENT_STABILITY",
+            "points": 15,
+            "max": 15,
+            "action": null,
+            "cap": null,
+            "parameters": [
+                {
+                    "code": "LENGTH_OF_SERVICE",
+                    "band": "ESTABLISHED",
+                    "points": 15
+                }
+            ]
+        },
+        {
+            "code": "BANKING_RELATIONSHIP",
+            "points": 10,
+            "max": 10,
+            "action": null,
+            "cap": null,
+            "parameters": [
+                {
+                    "code": "AVG_BALANCE",
+                    "band": "ESTABLISHED",
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "code": "REPAYMENT_HISTORY",
+            "points": 10,
+            "max": 20,
+            "action": "CAP_LIMIT",
+            "cap": 20000,
+            "parameters": [
+                {
+                    "code": "LOAN_PERFORMANCE",
+                    "band": "MODERATE",
+                    "points": 10
+                }
+            ]
+        },
+        {
+            "code": "OTHER_OBLIGATIONS",
+            "points": 10,
+            "max": 10,
+            "action": null,
+            "cap": null,
+            "parameters": [
+                {
+                    "code": "KYC_CONFIRMED",
+                    "band": "YES",
+                    "points": 10
+                }
+            ]
+        }
+    ],
+    "trials": {
+        "count": 7,
+        "first": 50000,
+        "last": 20000,
+        "step": 5000
+    },
+    "requestType": "ELIGIBILITY"
+}
