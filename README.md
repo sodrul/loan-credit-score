@@ -4,6 +4,9 @@ The eligibility endpoint calculates a maximum BDT offer using the organization's
 
 ## Quick start
 
+The API loads `CreditScore.Api/appsettings.json` automatically. It contains safe defaults and leaves environment-specific values unset. For the local demo, use the environment variables in the quick-start command below. For SQL Server and bank deployment, supply the connection string, OIDC settings, encryption key and source settings through the environment or your secret store as described in the relevant sections.
+
+
 Prerequisites are .NET SDK 8, Node.js 20+ and npm. For smoke tests, also install Python 3. SQL Server 2019 or later is required for persistent storage.
 
 From the project root, run the API:
